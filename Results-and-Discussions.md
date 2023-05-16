@@ -1,5 +1,5 @@
 ## Analyses Performed
-*  Reads preprocessing: trimming + quality check (before and after) 
+* Reads preprocessing: trimming + quality check (before and after) 
 * Metagenome assembly 
 * Binning 
 * Quality check of assembly and bins 
@@ -7,7 +7,7 @@
 * Basic phylogenetic placement of bins (Taxonomic ID) 
 * Analyses of activity (expression level) of different bins 
 
-# Reads Quality Control and Preprocessing
+## Reads Quality Control and Preprocessing
 The first step of analysing the raw data in checking its quality. Both the DNA and RNA data were run through FastQC to evaluates its quality. The metagenome sequences used in this project were sequenced using Illumina (Paired.fastqc files). Post QC the RNA was trimmed using the tool Trimmomatic which removed out the following
 
 * adapter sequences
@@ -71,3 +71,47 @@ _What do the LEADING, TRAILING and SLIDINGWINDOW options do?_
 ### Conclusion
 The DNA that had been trimmed already had sufficient quality. The FastQC analysis revealed that the untrimmed RNA's quality was insufficient for further processing. The read quality have much improved after trimming. In comparison to unpaired reads, coupled reads have higher quality.
 
+***
+
+## Metagenome Assembly
+This analysis is to perform the DNA assembly. The forward and reverse trimmed sequence needs to be assembled to obtain a whole genome, which is used for the further analysis to predict the set of species present in the sample. The parameters used for the assembly are as follows.
+* --kmin-1pass
+* --k-list 69,79,89
+
+_What intermediate steps generate informative output about the assembly?_
+* For files in the folder intermediate_contigs:
+kK.contigs.fa contains the contigs assembled from the de Bruijn graph of order-K, they can be converted to a SPAdes-like FASTG file for visualization.
+kK.addi.fa contains the contigs assembled after iteratively removing local low coverage unitigs in the de Bruijn graph of order-K.
+kK.local.fa contains the locally assembled contigs for k=K.
+kK.final.contigs.fa contains the stand-alone contigs for k=K; if local assembly is turned on, the file will be empty.
+
+_How many contigs do you expect? How many do you obtain?_
+* The expected results are the one provided in the research article i.e, 28,080 contigs, totaling 217,715,956 bp. Of these, 303 contigs were over 50 kbp, 72 were over 100 kbp, and the largest contig was just under 495 kbp. And the obtained results are
+* 326499 contigs, total 235744011 bp, min 200 bp, max 158764 bp, avg 722 bp, N50 810 bp.
+
+_What is the difference between a ‘contig’ and a ‘unitig’?_
+* Contigs are segments of DNA that represent a DNA region when they are overlapped, contigs consist of one or more unitigs . Unitigs are a type of contig consistent with all the data: reads, overlaps and mate constraints.
+
+_What is the difference between a ‘contig’ and a ‘scaffold’?_
+* A scaffold is a collection of contigs that has been arranged and given distances between each contig. Each gap distance is calculated using mate pairs that span the gap and are anchored in neighboring contigs.
+
+_What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small k-mer? And a big k-mer?_
+* A k-mer is a subsequence of length k contained inside a biological sequence. The structure of an assembly is highly based on the k-mer size. Small k-mers produce short contigs with lots of connections and large k-mers result in longer contigs with fewer connections. For this reason, the ideal k-mer size depends on the sequence length (in this case 50-101 pb), a good k-mer size for a sequence with 100 pb can be k-mer ~ 60 . Megahit can conduct the assembly multiple times with different k-mers, in this case k-list 69,79,89 were used.
+
+_Some assemblers can include a read-correction step before doing the assembly. What is this step doing?_
+* Before executing the assembly, the read-correction step of the procedure involves finding and fixing faults in the sequencing reads. The goal of this stage is to decrease errors like base substitutions, insertions, and deletions in order to increase read accuracy.In the read-correction process, the reads are typically analyzed and compared to a reference genome or a set of high-quality reads. To discover and correct errors based on patterns, statistical models, or other heuristics is the main principle behind read correction, which can be accomplished using a variety of algorithms and techniques.
+
+_How different do different assemblers perform for the same data?_
+* Different assemblers can vary in their performance when applied to the same data. The performance differences can arise from various factors, including algorithmic approaches, Software maturity, Parameters and evaluation metrices.
+
+_Can you see any other letter apart from AGTC in your assembly? If so, what are those?_
+*No different characters than AGTC were observed, but if there were different characters does would represent an "ambiguous nucleotide", a gap or just "N" for any base.
+
+***
+
+### Conclusion
+Although successful, the metagenome assemblies generated more contigs of shorter length than the assembly in the article. As opposed to using all six DNA sequence files as was done in the paper, only one sample was used for each assembly, which was predicted. Because more information would have been accessible in the same assembly and the coverage may have been better, an assembly using both of the given DNA datasets combined may have resulted in longer contigs. The values for k that are selected have a significant impact on the assembly's quality. To ensure good findings, our two DNA samples were given the same values as Thrash et al. utilized. Reduced k- or k-step values would have lengthened computation time but maybe increased average contigs length.
+
+***
+
+## Binning
