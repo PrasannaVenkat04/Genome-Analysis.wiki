@@ -74,6 +74,7 @@ The DNA that had been trimmed already had sufficient quality. The FastQC analysi
 ***
 
 ## Metagenome Assembly
+[Megahit](https://github.com/PrasannaVenkat04/Genome-Analysis/blob/main/scripts_and_outputs/megahit_script.sh)
 This analysis is to perform the DNA assembly. The forward and reverse trimmed sequence needs to be assembled to obtain a whole genome, which is used for the further analysis to predict the set of species present in the sample. The parameters used for the assembly are as follows.
 * --kmin-1pass
 * --k-list 69,79,89
@@ -115,6 +116,7 @@ Although successful, the metagenome assemblies generated more contigs of shorter
 ***
 
 ## Binning
+[Metabat](https://github.com/PrasannaVenkat04/Genome-Analysis/blob/main/scripts_and_outputs/metabat_script.sh)
 After assembly, the organisms present in the sample needs to be distinguished and placed in separate bins based on their similarity. The software tool Metabat, which integrates empirical probabilistic distances of genome abundance and tetranucleotide frequency, was employed for this task. The input were fasta files and the output that were fasta files as well. The output was 26 bins.
 
 _Metabat uses information about the contig coverage and tetranucleotide frequency to classify contigs into bins. What are they? Why are they suitable features to use?_
@@ -127,3 +129,42 @@ _Check how many contigs you have in your metagenome assembly. And look at how ma
 
 _Do the numbers add up? Is this expected? What does it mean?_
 * There are far fewer contigs in the bins than there are overall in the assembly. This is a result of the filters employed when MetaBat was operating. The minimum length requirement of 2500 bp caused a large number of contigs to be discarded. In addition, the minimum total effective mean coverage of a contig for binning was set to 1, the minimum mean exposure of a contig in each library was set to 1, and the threshold for 'excellent' contigs to be considered in account for binning was set at 69,79 and 89. More contigs are removed for the binning the higher the values for these parameters are.
+
+***
+
+## Conclusion
+When it comes to the quantity of bins detected, MetaBat performs better than other tools as a tool for metagenome binning. The software's inability to generate extra bins could possibly be explained by the low length of several contigs in our assembly. Since the average contig lengths and contig coverage would have been larger, a better assembly that utilized all DNA sequence data most likely would have also yielded more bins.
+
+***
+
+## Assembly Evaluation
+[Metaquast](https://github.com/PrasannaVenkat04/Genome-Analysis/blob/main/scripts_and_outputs/metaquast_script.sh)
+Metaquast measures the quality of a newly produced genomic assembly. It takes numerous assemblies and can operate both with and without a reference genome to compare against. Reference sequences are compared to the contigs that the assembly generates. Input is the final assembled fasta files and the output is fasta files and html reports on the data.
+
+***
+
+Metaquast Assembly Report:
+![Metaquast_report](https://github.com/PrasannaVenkat04/Genome-Analysis/assets/129098411/e103a063-0f4b-4fad-9c58-5817508e7f53)
+
+***
+
+_What do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)_
+* The N50 (N90) value is an important evaluation of the assembly. It gives the lowest contig length needed to cover 50% (90%) of the metagenome. For this assembly it means, all contigs of length 1269 bp or higher cover half the genome.
+N50 is a very reliable indicator and should be preferred over measures like the number of contigs or average contig size because the former often contain numerous little contigs while the latter gives greater weight to long contigs. The number of ORFs, a surrogate for the number of genes, cannot provide very much about the quality of a de novo assembly because the predicted number is unknown. The ability to assess the genome's completeness is additionally hindered by the absence of a reference genome.
+
+_How does your assembly compare with the reference assembly? What can have caused the differences?_
+* The sample thats been analysed in the project is one part compared to the huge dataset analysed in the article. Hence the number of contigs obtained is very small and also the coverage is low.
+
+_Why do you think your assembly is better/worse than the public one?_
+* The analysis in the article is the better one, because of the size of the dataset. The large data makes the results more statistically sound and stable compared to results obtained in the project with small data.
+
+_When running metaQuast for a metagenome, it may happen that very few contigs map back to the reference genomes. Is this expected? Does that mean your assembly is bad? Why?_
+* The reference genomes that Metaquast used may not have been a good match for our assembly because the tool employs a predetermined amount of databases. This is predicted given that our samples contained uncultivated bacteria, which means that it's feasible that the genomes in our samples aren't yet publicly accessible in databases. So, it's not necessarily a bad thing that our assembly is bad.
+
+***
+
+## Conclusion
+The evaluation was performed using MetaQuast, and the results show that there are very few aligned bases or contigs, which is not surprising considering the origin of our reference genomes. Low alignment numbers to the reference genomes were anticipated given that the sample likely contained mostly uncultivated bacteria. The results of MetaQuast could be enhanced (i.e., have more alignments) by selecting the reference genomes independently. It is challenging to assess the quality of a de novo metagenome from a mostly unstudied ecosystem up until now.
+
+***
+
