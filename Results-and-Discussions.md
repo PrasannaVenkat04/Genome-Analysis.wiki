@@ -168,3 +168,5 @@ The evaluation was performed using MetaQuast, and the results show that there ar
 
 ***
 
+## Binning Evaluation
+[CheckM](https://github.com/PrasannaVenkat04/Genome-Analysis/blob/main/scripts_and_outputs/checkm_script.sh)
