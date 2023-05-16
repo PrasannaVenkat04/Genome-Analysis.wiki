@@ -68,6 +68,6 @@ _What do the LEADING, TRAILING and SLIDINGWINDOW options do?_
 
 ***
 
-## Conclusion
+### Conclusion
 The DNA that had been trimmed already had sufficient quality. The FastQC analysis revealed that the untrimmed RNA's quality was insufficient for further processing. The read quality have much improved after trimming. In comparison to unpaired reads, coupled reads have higher quality.
 
