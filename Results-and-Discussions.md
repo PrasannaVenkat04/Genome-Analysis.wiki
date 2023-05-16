@@ -115,3 +115,15 @@ Although successful, the metagenome assemblies generated more contigs of shorter
 ***
 
 ## Binning
+After assembly, the organisms present in the sample needs to be distinguished and placed in separate bins based on their similarity. The software tool Metabat, which integrates empirical probabilistic distances of genome abundance and tetranucleotide frequency, was employed for this task. The input were fasta files and the output that were fasta files as well. The output was 26 bins.
+
+_Metabat uses information about the contig coverage and tetranucleotide frequency to classify contigs into bins. What are they? Why are they suitable features to use?_
+* Contig coverage informs you of the typical number of reads that were made available for each base inside a contig. The nucleotide sequence in a contig was validated by numerous reads, indicating excellent coverage. It can help you determine how much you can rely on your contigs and, hence, your assembly.
+Tetranucleotide frequency displays how frequently a particular sequence of four bases (such as AATG or GCGC) can be found in a genome. These short DNA pieces frequently deviate from the anticipated frequency in closely related species, making it possible to compare genomes without first aligning them.
+
+_Check how many contigs you have in your metagenome assembly. And look at how many contigs are in your bins._
+
+![Bins](https://github.com/PrasannaVenkat04/Genome-Analysis/assets/129098411/26000739-c343-4336-a37c-2378d23f93d4)
+
+_Do the numbers add up? Is this expected? What does it mean?_
+* There are far fewer contigs in the bins than there are overall in the assembly. This is a result of the filters employed when MetaBat was operating. The minimum length requirement of 2500 bp caused a large number of contigs to be discarded. In addition, the minimum total effective mean coverage of a contig for binning was set to 1, the minimum mean exposure of a contig in each library was set to 1, and the threshold for 'excellent' contigs to be considered in account for binning was set at 69,79 and 89. More contigs are removed for the binning the higher the values for these parameters are.
