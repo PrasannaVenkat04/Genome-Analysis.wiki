@@ -75,6 +75,7 @@ The DNA that had been trimmed already had sufficient quality. The FastQC analysi
 
 ## Metagenome Assembly
 [Megahit](https://github.com/PrasannaVenkat04/Genome-Analysis/blob/main/scripts_and_outputs/megahit_script.sh)
+
 This analysis is to perform the DNA assembly. The forward and reverse trimmed sequence needs to be assembled to obtain a whole genome, which is used for the further analysis to predict the set of species present in the sample. The parameters used for the assembly are as follows.
 * --kmin-1pass
 * --k-list 69,79,89
@@ -117,6 +118,7 @@ Although successful, the metagenome assemblies generated more contigs of shorter
 
 ## Binning
 [Metabat](https://github.com/PrasannaVenkat04/Genome-Analysis/blob/main/scripts_and_outputs/metabat_script.sh)
+
 After assembly, the organisms present in the sample needs to be distinguished and placed in separate bins based on their similarity. The software tool Metabat, which integrates empirical probabilistic distances of genome abundance and tetranucleotide frequency, was employed for this task. The input were fasta files and the output that were fasta files as well. The output was 26 bins.
 
 _Metabat uses information about the contig coverage and tetranucleotide frequency to classify contigs into bins. What are they? Why are they suitable features to use?_
@@ -139,11 +141,13 @@ When it comes to the quantity of bins detected, MetaBat performs better than oth
 
 ## Assembly Evaluation
 [Metaquast](https://github.com/PrasannaVenkat04/Genome-Analysis/blob/main/scripts_and_outputs/metaquast_script.sh)
+
 Metaquast measures the quality of a newly produced genomic assembly. It takes numerous assemblies and can operate both with and without a reference genome to compare against. Reference sequences are compared to the contigs that the assembly generates. Input is the final assembled fasta files and the output is fasta files and html reports on the data.
 
 ***
 
 Metaquast Assembly Report:
+
 ![Metaquast_report](https://github.com/PrasannaVenkat04/Genome-Analysis/assets/129098411/e103a063-0f4b-4fad-9c58-5817508e7f53)
 
 ***
@@ -170,3 +174,34 @@ The evaluation was performed using MetaQuast, and the results show that there ar
 
 ## Binning Evaluation
 [CheckM](https://github.com/PrasannaVenkat04/Genome-Analysis/blob/main/scripts_and_outputs/checkm_script.sh)
+
+When working with metagenomes, CheckM offers a set of tools for evaluating the quality of genomes. It provides you with a number of fundamental genome/bin statistics, estimates the completeness and contamination, and provides you with a rough taxonomic ID. This tool produces report files and accepts fasta files as input. 
+
+***
+CheckM Result:
+
+![Binning_eval_report](https://github.com/PrasannaVenkat04/Genome-Analysis/assets/129098411/9e31ebfa-ca3e-4d92-b5a3-573bf56c43ae)
+
+***
+
+_How does CheckM estimate completeness of your genomes? And the contamination values? Do you think this reflects the actual completeness and contamination of your genomes?_
+* Using the amount of marker sets, CheckM calculates the genome's degree of completion while bearing in mind that not all of the marker sets may be recognized. Estimates of genome contamination are based on the number of multicopy marker genes found in each marker collection. Since we are just evaluating the bins using a small number of genomes and marker genes and taking into account the fact that some of the species haven't been sequenced before, these results might not accurately reflect the situation.
+
+_What is the difference between the estimates of “contamination” and “heterogeneity”?_
+* With only the multicopy marker genes that are above an amino acid threshold, heterogeneity is estimated to demonstrate how phylogenetically distinct the contamination samples are. These marker pairs with extremely similar sequences are thought to originate from very related organisms.
+
+_How precise are the taxonomic ID’s you initially got?_
+* All the bins contains Kingdom, but eom has even class.
+
+_Is it useful to have a rough ID of your assembled genome? Why?_
+* A preliminary ID might be quite useful to learn the species makeup because we are working with metagenomes. The information about the family is still important even if we don't get to the species category. Additionally, when we contrast our results with the phylogenetic placement when we perform Phylophlan, we will learn more information.
+
+***
+
+##Conclusion
+Out of the obtained bins, almost all the bins are expressing low contamination values. Over all more than half of the bins are almost complete.Because of the generality of the phylogenetic placements and the fact that nothing unexpected has emerged, a judgment of the lineage prediction is not really attainable just yet. If there had been more time, it would have been helpful to compare the bin quality with the results of a different metagenome binning program.
+
+***
+
+
+
