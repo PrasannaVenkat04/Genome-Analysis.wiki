@@ -14,6 +14,9 @@
 ***
 
 ## Reads Quality Control and Preprocessing
+[Trimmomatic](https://github.com/PrasannaVenkat04/Genome-Analysis/blob/main/scripts_and_outputs/trim_script.sh)
+[FastQC](https://github.com/PrasannaVenkat04/Genome-Analysis/blob/main/scripts_and_outputs/fastqc_script.sh)
+
 The first step of analysing the raw data in checking its quality. Both the DNA and RNA data were run through FastQC to evaluates its quality. The metagenome sequences used in this project were sequenced using Illumina (Paired.fastqc files). Post QC the RNA was trimmed using the tool Trimmomatic which removed out the following
 
 * adapter sequences
