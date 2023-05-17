@@ -7,6 +7,12 @@
 * Basic phylogenetic placement of bins (Taxonomic ID) 
 * Analyses of activity (expression level) of different bins 
 
+***
+## Directory Tree
+![Directory_Tree](https://github.com/PrasannaVenkat04/Genome-Analysis/assets/129098411/ba458f06-c2c0-49ef-bc31-246a3e403279)
+
+***
+
 ## Reads Quality Control and Preprocessing
 The first step of analysing the raw data in checking its quality. Both the DNA and RNA data were run through FastQC to evaluates its quality. The metagenome sequences used in this project were sequenced using Illumina (Paired.fastqc files). Post QC the RNA was trimmed using the tool Trimmomatic which removed out the following
 
