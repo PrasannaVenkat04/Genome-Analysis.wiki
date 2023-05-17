@@ -199,7 +199,7 @@ _Is it useful to have a rough ID of your assembled genome? Why?_
 
 ***
 
-##Conclusion
+## Conclusion
 Out of the obtained bins, almost all the bins are expressing low contamination values. Over all more than half of the bins are almost complete.Because of the generality of the phylogenetic placements and the fact that nothing unexpected has emerged, a judgment of the lineage prediction is not really attainable just yet. If there had been more time, it would have been helpful to compare the bin quality with the results of a different metagenome binning program.
 
 ***
