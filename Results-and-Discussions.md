@@ -288,7 +288,7 @@ The RNA Mapping showed generally low percentages of mapped reads but also a very
 [HTSeq](https://github.com/PrasannaVenkat04/Genome-Analysis/blob/main/scripts_and_outputs/htseq_script.sh)
 
 After mapping RNA reads to a reference, you might want to know how many reads map to different genomic features (i. e. genes) or to a specific contig, for example. That’s an essential step for looking at the expression of particular genes and doing a differential expression analysis.
-This analysis was only done on the bins that had a contamination level lower than 11%.
+This analysis was only done on the bins that had a contamination level lower than 11% [[9]](https://htseq.readthedocs.io/en/release_0.9.1/count.html#count).
 
 Parameters used:
 
@@ -328,4 +328,12 @@ Not many interpretations are possible as the bins can't be compared to each othe
 ***
 
 ## References
-Trimmomatic (http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf)
+1. Trimmomatic (http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf)
+2. FastQC (https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
+3. Megahit (https://github.com/voutcn/megahit)
+4. Metabat (https://bitbucket.org/berkeleylab/metabat/wiki/Home)
+5. CheckM (https://github.com/Ecogenomics/CheckM/wiki/Quick-Start)
+6. MetaQuast (https://quast.sourceforge.net/docs/manual.html)
+7. Phylophlan (https://github.com/biobakery/phylophlan/wiki)
+8. BWA (https://bio-bwa.sourceforge.net/bwa.shtml)
+9. HTSeq (https://htseq.readthedocs.io/en/release_0.9.1/count.html#count)
