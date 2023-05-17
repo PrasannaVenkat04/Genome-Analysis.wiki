@@ -297,7 +297,7 @@ Parameters used:
 
 ***
 
-### Few Bin Results
+Few Bin Results:
 
 ![HT_19](https://github.com/PrasannaVenkat04/Genome-Analysis/assets/129098411/fe2fe3cb-fbf1-49ed-a14f-225aba8f6e60)
 
