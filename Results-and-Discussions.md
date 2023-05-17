@@ -229,3 +229,18 @@ _How comparable are the results obtained from two different structural annotatio
 In addition to identifying numerous coding sequence sections, Prokka's research also identified other functional annotations, such as various RNAs and repetition regions. The number of bases and the amount of CDS in a bin are clearly correlated. A significant amount is speculative since many CDS couldn't be matched with a specific protein. If time permits, this should be addressed as it presents a challenge for future expression level analyses.
 
 ***
+
+## Phylogenetic Placement
+[Phylophlan](https://github.com/PrasannaVenkat04/Genome-Analysis/blob/main/scripts_and_outputs/phylophlan_script.sh)
+
+It is a tool that reconstructs phylogenetic trees with a high degree of resolution and accuracy using data from the entire genome. For metagenomic analyses, it is especially recommended. PhyloXML and a Newick Tree are the outputs of this software, which takes a genome file and fasta files as input.
+
+_How precise are the taxonomic ID’s you got? How could you improve them? What are the implications of erroneous IDs to the analyses?_
+* As this part of the analysis, the output wasn't precise about taxonomy and gave a general representation of the phylogeny. Compared to checkm, this result is more accurate.By comparing the results of several databases for the same dataset, we may arrive at a consensus taxonomic ID and increase the reliability of the results. This information could be improved using other databases that currently exist and are specifically used for the assignment of taxonomic IDs.When phylogenetic placement assigns a species to the incorrect taxon, the anticipated abundance of that species may increase or decrease, which may result in incorrect assumptions about the composition of microbes when the DNA samples are further analyzed. For instance, it could imply in this study that bacteria are discovered in the dead zone despite not being able to thrive there.
+
+***
+
+Tree Obtained
+![CheckM_tree](https://github.com/PrasannaVenkat04/Genome-Analysis/assets/129098411/592a70ae-1c45-459a-8fb2-71eda7f3a012)
+
+***
