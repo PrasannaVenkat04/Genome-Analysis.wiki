@@ -240,7 +240,66 @@ _How precise are the taxonomic ID’s you got? How could you improve them? What 
 
 ***
 
-Tree Obtained
+Phylophlan Result:
+
 ![CheckM_tree](https://github.com/PrasannaVenkat04/Genome-Analysis/assets/129098411/592a70ae-1c45-459a-8fb2-71eda7f3a012)
+
+***
+
+##Conclusion
+The genomes of several of the bins are closely related to one another and are part of the same clade in the tree of life. The phylogenetic placement appears to be successful because all predicted lineages from Phylophlan agree with the prediction of CheckM.
+
+***
+
+## Mapping and Analysis
+[BWA/SAMtools](https://github.com/PrasannaVenkat04/Genome-Analysis/blob/main/scripts_and_outputs/bwa_script.sh)
+
+Low-divergent sequences can be mapped using BWA against a reference genome as long as they don't have an exon-intron structure. These labs will use it frequently to map reads against assembled genomes for a variety of purposes.
+The most recent method, BWA-MEM, which we utilized is typically advised for high-quality queries because it is quicker and more accurate. Algorithm BWA-MEM accomplishes local alignment. It might generate several principal alignments for various sections of the query sequence. This capability is essential for lengthy sequences. Some tools, like Picard's markDuplicates, do not, however, function with split alignments.
+
+Samtools is a collection of tools for working with alignments in the BAM format. It does sorting, merging, and indexing, enables quick read retrieval in any location, and imports from and exports to the SAM (Sequence Alignment/Map) format . utilized parameter. By mapping against the RNA readings, this software will reveal how the genes are expressed in the various bins. Additionally, the fact that our RNA reads come from both oxic and hypoxic environments will educate us of how the genes are expressed under various circumstances. 
+
+***
+![Mapping](https://github.com/PrasannaVenkat04/Genome-Analysis/assets/129098411/0a390c71-6dc0-41cf-82d1-40a31c834c1e)
+
+_What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?_
+* More problems with RNA mapping are anticipated for eukaryotic genomes/transcriptomes due to the complexity of eukaryotic protein production processes. Correct RNA mapping in eukaryotes can be hampered by the issue of missing introns in the genome of mature mRNA. Sequencing mistakes in the DNA or RNA could be a problem for both projects.
+
+_What do you interpret from your reads coverage differences across the genome (bins)?_
+* Either a difference in transcription activity or the abundance of the bins can account for the discrepancy in bin percentages. It is impossible to determine if the variation in read coverage is caused by different DNA or somewhat different RNA levels without using DNA Mapping as a comparison.
+
+***
+
+## Conclusion
+The RNA Mapping showed generally low percentages of mapped reads but also a very high variation across the bins. Low values are again expected when working with metagenomic and metatranscriptomic data for reasons explained above. Not many conclusions can be drawn here, since DNA Mapping results are necessary to interpret the RNA mapped reads correctly.
+
+***
+
+## Read Counting
+[HTSeq](https://github.com/PrasannaVenkat04/Genome-Analysis/blob/main/scripts_and_outputs/htseq_script.sh)
+
+After mapping RNA reads to a reference, you might want to know how many reads map to different genomic features (i. e. genes) or to a specific contig, for example. That’s an essential step for looking at the expression of particular genes and doing a differential expression analysis.
+This analysis was only done on the bins that had a contamination level lower than 11%.
+
+Parameters used:
+
+-f bam: format of the input. In our case BAM.
+-r pos: the alignment has been sorted by alignment position.
+-t CDS: feature type, which is CDS in the GFF-file (coding sequence).
+-i ID: GFF-attribute which will be used as feature ID.
+-s no: whether the data is from a strand-specific assay. The default is yes, so we change it to no.
+
+Additionally, the sorted BAM-file as well as the GFF-file from the annotation were given as inputs. As Htseq will complain about nucleotide sequences being present in the GFF-file, those were removed simultaneously when running Htseq.
+
+_What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?_
+* Unexpressed genes: 955 Expressed genes: 549 (57,49%)
+
+_In the metagenomics project, the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data only from the read counts?_
+* Some of the factors might be low sequencing depth characterized by low  read counts per sample, High biological Variability where complex microbial communities, whose species composition and abundance might differ greatly between samples, are frequently the focus of metagenomic studies. Due to the difficulty in separating genuine changes from the inherent variety in the microbial population, the high biological variability can impair the statistical power to find differentially expressed genes.
+
+***
+
+## Conclusion
+Not many interpretations are possible as the bins can't be compared to each other and because many proteins that are highly expressed aren't identified by Prokka. The identified highly expressed genes are ubiquitous and don't offer conclusions about the difference in metabolism.
 
 ***
