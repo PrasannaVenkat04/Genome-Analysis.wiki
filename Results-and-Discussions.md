@@ -259,9 +259,6 @@ The most recent method, BWA-MEM, which we utilized is typically advised for high
 
 Samtools is a collection of tools for working with alignments in the BAM format. It does sorting, merging, and indexing, enables quick read retrieval in any location, and imports from and exports to the SAM (Sequence Alignment/Map) format . utilized parameter. By mapping against the RNA readings, this software will reveal how the genes are expressed in the various bins. Additionally, the fact that our RNA reads come from both oxic and hypoxic environments will educate us of how the genes are expressed under various circumstances. 
 
-***
-![Mapping](https://github.com/PrasannaVenkat04/Genome-Analysis/assets/129098411/0a390c71-6dc0-41cf-82d1-40a31c834c1e)
-
 _What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?_
 * More problems with RNA mapping are anticipated for eukaryotic genomes/transcriptomes due to the complexity of eukaryotic protein production processes. Correct RNA mapping in eukaryotes can be hampered by the issue of missing introns in the genome of mature mRNA. Sequencing mistakes in the DNA or RNA could be a problem for both projects.
 
