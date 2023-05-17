@@ -248,6 +248,9 @@ _How precise are the taxonomic ID’s you got? How could you improve them? What 
 
 Phylophlan Result:
 
+![Phylogenetic_Tree](https://github.com/PrasannaVenkat04/Genome-Analysis/assets/129098411/1570e98b-23ff-4caa-93f1-91bf09900c5c)
+
+
 ![CheckM_tree](https://github.com/PrasannaVenkat04/Genome-Analysis/assets/129098411/592a70ae-1c45-459a-8fb2-71eda7f3a012)
 
 ***
@@ -291,6 +294,20 @@ Parameters used:
 -t CDS: feature type, which is CDS in the GFF-file (coding sequence).
 -i ID: GFF-attribute which will be used as feature ID.
 -s no: whether the data is from a strand-specific assay. The default is yes, so we change it to no.
+
+***
+
+### Few Bin Results
+
+![HT_19](https://github.com/PrasannaVenkat04/Genome-Analysis/assets/129098411/fe2fe3cb-fbf1-49ed-a14f-225aba8f6e60)
+
+![HT_19_1](https://github.com/PrasannaVenkat04/Genome-Analysis/assets/129098411/1ee2ecff-0c52-4112-8624-049a7c87dbde)
+
+![HT_22](https://github.com/PrasannaVenkat04/Genome-Analysis/assets/129098411/66ce74e7-655d-40ea-a2a7-91d02a43c327)
+
+![HT_22_1](https://github.com/PrasannaVenkat04/Genome-Analysis/assets/129098411/95ea75ea-221b-46fb-be43-ac5a14d6fe6b)
+
+***
 
 Additionally, the sorted BAM-file as well as the GFF-file from the annotation were given as inputs. As Htseq will complain about nucleotide sequences being present in the GFF-file, those were removed simultaneously when running Htseq.
 
