@@ -326,3 +326,6 @@ _In the metagenomics project, the data doesn’t offer enough statistical power 
 Not many interpretations are possible as the bins can't be compared to each other and because many proteins that are highly expressed aren't identified by Prokka. The identified highly expressed genes are ubiquitous and don't offer conclusions about the difference in metabolism.
 
 ***
+
+## References
+Trimmomatic [chrome-extension://efaidnbmnnnibpcajpcglclefindmkaj/http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf](chrome-extension://efaidnbmnnnibpcajpcglclefindmkaj/http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf)
