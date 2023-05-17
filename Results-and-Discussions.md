@@ -204,5 +204,28 @@ Out of the obtained bins, almost all the bins are expressing low contamination v
 
 ***
 
+## Functional Annotation
+[Prokka](https://github.com/PrasannaVenkat04/Genome-Analysis/blob/main/scripts_and_outputs/prokka_script.sh)
 
+A tool pipeline called Prokka includes many techniques for annotating prokaryotic genomes. Through the prediction and identification of genetic components encoded in the genome, it integrates structural and functional annotation. This program outputs gff files among other things from input fasta files.The parameters used were:
+* --kingdom: the default setting is bacteria, but in same cases it was specified to be archaea.
+* --prefix: file name output.
 
+_What types of features are detected by the software? Which ones are more reliable a priori?_
+* The software gives information on contigs, bases, CDS, rRNA, tmRNA, tRNA, and repeat regions. The most reliable ones might be the RNAs since those are encoded by highly conserved regions, and would be less susceptible to change.
+
+_Why is it more difficult to do the functional annotation in eukaryotic genomes?_
+* Unlike bacterial genomes, eukaryotic genomes have introns, exons, and several repetitive regions. Because of these traits, it is difficult to determine how many proteins will be produced from the number of exons in eukaryotes because we need to search for the ORF. Eukaryotes' upstream genomes are variable as well. All of these add to the process of annotation's little complexity.
+
+_How can you evaluate the quality of the obtained functional annotation?_
+* To see if the outcomes are relatively similar and consequently if they can be believed, you may always try another annotation program. Additionally, the e-value should be considered when determining how significant the results are; the lower the e-value, the more significant the results.
+
+_How comparable are the results obtained from two different structural annotation softwares?_
+* Comparing the two programs in our situation would be challenging because we are working with a metagenome that lacks a reference genome. But if the reference genome is annotated, comparisons of other types of data are still feasible. To achieve this, we would compare the amount of tRNA or the matching start and end of CDSs, for example.
+
+***
+
+## Conclusion
+In addition to identifying numerous coding sequence sections, Prokka's research also identified other functional annotations, such as various RNAs and repetition regions. The number of bases and the amount of CDS in a bin are clearly correlated. A significant amount is speculative since many CDS couldn't be matched with a specific protein. If time permits, this should be addressed as it presents a challenge for future expression level analyses.
+
+***
