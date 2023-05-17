@@ -180,7 +180,8 @@ When working with metagenomes, CheckM offers a set of tools for evaluating the q
 ***
 CheckM Result:
 
-![Binning_eval_report](https://github.com/PrasannaVenkat04/Genome-Analysis/assets/129098411/9e31ebfa-ca3e-4d92-b5a3-573bf56c43ae)
+![Binning_eval_report](https://github.com/PrasannaVenkat04/Genome-Analysis/assets/129098411/d3edf2bc-f75e-4dd1-aad5-aebacc7d2d9e)
+
 
 ***
 
