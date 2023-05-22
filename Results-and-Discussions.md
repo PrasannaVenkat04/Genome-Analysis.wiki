@@ -258,7 +258,7 @@ Phylophlan Result:
 
 ***
 
-##Conclusion
+## Conclusion
 The genomes of several of the bins are closely related to one another and are part of the same clade in the tree of life. The phylogenetic placement appears to be successful because all predicted lineages from Phylophlan agree with the prediction of CheckM.
 
 ***
