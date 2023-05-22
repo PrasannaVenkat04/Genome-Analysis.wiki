@@ -121,7 +121,7 @@ _Can you see any other letter apart from AGTC in your assembly? If so, what are 
 ***
 
 ### Conclusion
-Although successful, the metagenome assemblies generated more contigs of shorter length than the assembly in the article. As opposed to using all six DNA sequence files as was done in the paper, only one sample was used for each assembly, which was predicted. Because more information would have been accessible in the same assembly and the coverage may have been better, an assembly using both of the given DNA datasets combined may have resulted in longer contigs. The values for k that are selected have a significant impact on the assembly's quality. To ensure good findings, our two DNA samples were given the same values as Thrash et al. utilized. Reduced k- or k-step values would have lengthened computation time but maybe increased average contigs length.
+Although successful, the metagenome assemblies generated more contigs of shorter length than the assembly in the article. As opposed to using all six DNA sequence files as was done in the paper, only one sample was used for each assembly, which was predicted. The values for k that are selected have a significant impact on the assembly's quality. To ensure good findings, our two DNA samples were given the same values as Thrash et al. utilized. Reduced k- or k-step values would have lengthened computation time but maybe increased average contigs length.
 
 ***
 
